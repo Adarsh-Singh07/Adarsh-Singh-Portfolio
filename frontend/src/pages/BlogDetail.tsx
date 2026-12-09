@@ -53,24 +53,9 @@ export default function BlogDetail({ blogs, currentMode = 'general', isDark, onR
   const token = sessionStorage.getItem('admin-token') || localStorage.getItem('admin-token');
   const isAdmin = !!token;
 
-  if (!activeBlog) {
-    return (
-      <div className={`min-h-screen py-32 px-6 flex flex-col items-center justify-center text-center transition-colors duration-200 ${
-        isDark ? 'bg-[#121212] text-white' : 'bg-[#FDFBF7] text-neutral-900'
-      }`}>
-        <span className="text-sm font-mono text-red-500 mb-2">Error 404</span>
-        <h1 className="text-3xl font-bold font-sans mb-4">Article Not Found</h1>
-        <p className="text-sm opacity-60 mb-6 max-w-sm">The article you are looking for does not exist or has been archived.</p>
-        <Link 
-          to="/blog" 
-          className="px-5 py-2.5 bg-[#007AFF] hover:bg-[#007AFF]/90 text-white rounded-full flex items-center gap-2 text-xs font-semibold"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Blog</span>
-        </Link>
-      </div>
-    );
-  }
+  // All hooks must run before any conditional return below (React error #310).
+  // A direct visit renders first with empty blog data, then re-renders when the
+  // live article arrives - a hook placed after the early return crashes the page.
 
   React.useEffect(() => {
     if (activeBlog?.content) {
@@ -135,6 +120,25 @@ export default function BlogDetail({ blogs, currentMode = 'general', isDark, onR
       };
     }
   }, [activeBlog]);
+
+  if (!activeBlog) {
+    return (
+      <div className={`min-h-screen py-32 px-6 flex flex-col items-center justify-center text-center transition-colors duration-200 ${
+        isDark ? 'bg-[#121212] text-white' : 'bg-[#FDFBF7] text-neutral-900'
+      }`}>
+        <span className="text-sm font-mono text-red-500 mb-2">Error 404</span>
+        <h1 className="text-3xl font-bold font-sans mb-4">Article Not Found</h1>
+        <p className="text-sm opacity-60 mb-6 max-w-sm">The article you are looking for does not exist or has been archived.</p>
+        <Link 
+          to="/blog" 
+          className="px-5 py-2.5 bg-[#007AFF] hover:bg-[#007AFF]/90 text-white rounded-full flex items-center gap-2 text-xs font-semibold"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Return to Blog</span>
+        </Link>
+      </div>
+    );
+  }
 
   const handleSave = async (updatedBlog: BlogNote) => {
     if (!token) return;
