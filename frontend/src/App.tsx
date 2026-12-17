@@ -58,16 +58,18 @@ function AnalyticsTracker() {
 }
 
 // Wrapper component to enable useLocation for transitions
-function AnimatedRoutes({ 
-  profileData, 
-  currentMode, 
-  isDark, 
-  onRefreshData 
-}: { 
-  profileData: ProfileData; 
-  currentMode: ProfileMode; 
-  isDark: boolean; 
-  onRefreshData: () => void 
+function AnimatedRoutes({
+  profileData,
+  currentMode,
+  isDark,
+  isLoading,
+  onRefreshData
+}: {
+  profileData: ProfileData;
+  currentMode: ProfileMode;
+  isDark: boolean;
+  isLoading: boolean;
+  onRefreshData: () => void
 }) {
   const location = useLocation();
 
@@ -91,7 +93,7 @@ function AnimatedRoutes({
           <Route path="/contact" element={<Contact isDark={isDark} coordinates={profileData.coordinates} currentMode={currentMode} onRefreshData={onRefreshData} />} />
           <Route path="/resume" element={<Resume profileData={profileData} isDark={isDark} />} />
           <Route path="/projects/:projectId" element={<ProjectDetail projects={profileData.projects} currentMode={currentMode} isDark={isDark} onRefreshData={onRefreshData} />} />
-          <Route path="/blog/:blogId" element={<BlogDetail blogs={profileData.blogs} currentMode={currentMode} isDark={isDark} onRefreshData={onRefreshData} />} />
+          <Route path="/blog/:blogId" element={<BlogDetail blogs={profileData.blogs} currentMode={currentMode} isDark={isDark} isLoading={isLoading} onRefreshData={onRefreshData} />} />
           <Route path="/dashboard" element={<Dashboard isDark={isDark} />} />
           <Route path="/admin" element={<Admin isDark={isDark} onRefreshData={onRefreshData} />} />
           <Route path="*" element={<NotFound isDark={isDark} />} />
@@ -269,10 +271,11 @@ export default function App() {
                 {/* Wrap the routed content in an ErrorBoundary so any render
                     crash shows a recoverable card instead of a blank screen. */}
                 <ErrorBoundary isDark={isDark} key="routes">
-                  <AnimatedRoutes 
-                    profileData={profileData} 
-                    currentMode={currentMode} 
-                    isDark={isDark} 
+                  <AnimatedRoutes
+                    profileData={profileData}
+                    currentMode={currentMode}
+                    isDark={isDark}
+                    isLoading={loading}
                     onRefreshData={() => setRefreshTrigger(prev => prev + 1)}
                   />
                 </ErrorBoundary>

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://adarshsingh.in/</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,122 +13,140 @@
   </url>
   <url>
     <loc>https://adarshsingh.in/resume</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/skills</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/on-demand-service-platform-agentic-ai-rag</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/intelligent-email-campaign-automation-openai</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/indian-sign-language-ml-translation</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/emivo</loc>
-    <lastmod>2026-08-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/interviewos</loc>
-    <lastmod>2026-08-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/projects/financial-lakehouse-etl</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/certifications</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/timeline</loc>
-    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://adarshsingh.in/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://adarshsingh.in/blog</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://adarshsingh.in/blog/muse-invite-code-india-get-1-billion-free-tokens-in-2026</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://adarshsingh.in/blog/how-to-add-an-mcp-server-to-claude-code</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://adarshsingh.in/blog/the-chatbot-that-lied-about-me-and-the-architecture-fix-that-stopped-it</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://adarshsingh.in/blog/5-free-mcp-servers-that-give-your-ai-agent-superpowers</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://adarshsingh.in/blog/5-free-tools-to-ship-your-ai-product-this-month</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://adarshsingh.in/blog/the-agent-wars-go-corporate-7-ai-launches-that-actually-matter</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://adarshsingh.in/blog/langgraph-agents</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-07-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://adarshsingh.in/blog/rag-system</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://adarshsingh.in/blog/interviewos</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://adarshsingh.in/blog/scalable-etl-azure-databricks</loc>
+    <lastmod>2024-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://adarshsingh.in/blog/google-cloud-run</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://adarshsingh.in/blog/agentic-ai-rag-dynamic-pricing</loc>
+    <lastmod>2024-06-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://adarshsingh.in/blog/vector-search</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://adarshsingh.in/blog/personalizing-email-openai-llm</loc>
+    <lastmod>2024-05-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://adarshsingh.in/blog/fastapi-production</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://adarshsingh.in/blog/real-time-isl-translation-ml</loc>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://adarshsingh.in/blog/vercel-vs-firebase</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://adarshsingh.in/contact</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>

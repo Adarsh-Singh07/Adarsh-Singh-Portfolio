@@ -25,12 +25,13 @@ interface BlogDetailProps {
   blogs: BlogNote[];
   currentMode?: ProfileMode;
   isDark: boolean;
+  isLoading?: boolean;
   onRefreshData?: () => void;
 }
 
 
 
-export default function BlogDetail({ blogs, currentMode = 'general', isDark, onRefreshData }: BlogDetailProps) {
+export default function BlogDetail({ blogs, currentMode = 'general', isDark, isLoading = false, onRefreshData }: BlogDetailProps) {
   const { blogId } = useParams<{ blogId: string }>();
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -120,6 +121,21 @@ export default function BlogDetail({ blogs, currentMode = 'general', isDark, onR
       };
     }
   }, [activeBlog]);
+
+  // While the live blog list is still fetching, show a neutral loading
+  // state. Rendering "Article Not Found" here made crawlers record valid
+  // articles as soft 404s; only show not-found once loading has finished.
+  if (!activeBlog && isLoading) {
+    return (
+      <div className={`min-h-screen py-32 px-6 flex flex-col items-center justify-center text-center transition-colors duration-200 ${
+        isDark ? 'bg-[#121212] text-white' : 'bg-[#FDFBF7] text-neutral-900'
+      }`}>
+        <span className="text-sm font-mono opacity-60 mb-2">Loading</span>
+        <h1 className="text-3xl font-bold font-sans mb-4">Loading article…</h1>
+        <p className="text-sm opacity-60 mb-6 max-w-sm">Fetching the latest article for you.</p>
+      </div>
+    );
+  }
 
   if (!activeBlog) {
     return (

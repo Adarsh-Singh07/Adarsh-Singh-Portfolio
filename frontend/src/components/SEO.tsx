@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 interface SEOProps {
   title: string;
@@ -10,6 +10,41 @@ interface SEOProps {
   schema?: any;
 }
 
+// React 19 hoists the tags below into <head>, but the static copies baked
+// into index.html stay there too, so crawlers saw two titles, two
+// descriptions and two canonicals (page + homepage) on every route.
+// Static tags are marked data-static-seo in index.html; once a route renders
+// its own SEO tags, remove the static copies and any other duplicates so
+// exactly one of each remains.
+const SINGLETON_SELECTORS = [
+  'title',
+  'meta[name="description"]',
+  'meta[name="keywords"]',
+  'link[rel="canonical"]',
+  'meta[property="og:title"]',
+  'meta[property="og:description"]',
+  'meta[property="og:type"]',
+  'meta[property="og:url"]',
+  'meta[property="og:image"]',
+  'meta[name="twitter:card"]',
+  'meta[name="twitter:title"]',
+  'meta[name="twitter:description"]',
+  'meta[name="twitter:image"]',
+];
+
+function dedupeHeadTags() {
+  document.head
+    .querySelectorAll('[data-static-seo]')
+    .forEach((el) => el.remove());
+  for (const selector of SINGLETON_SELECTORS) {
+    const matches = document.head.querySelectorAll(selector);
+    // Keep the last one: React hoists route tags after the static ones.
+    matches.forEach((el, i) => {
+      if (i < matches.length - 1) el.remove();
+    });
+  }
+}
+
 export default function SEO({
   title,
   description,
@@ -19,6 +54,10 @@ export default function SEO({
   ogType = 'website',
   schema
 }: SEOProps) {
+  useEffect(() => {
+    dedupeHeadTags();
+  }, [title, description, canonicalUrl]);
+
   return (
     <>
       <title>{title}</title>
