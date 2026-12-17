@@ -37,16 +37,8 @@
       "destination": "https://api.adarshsingh.in/api/:path*"
     },
     {
-      "source": "/blog",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/index.html"
-    },
-    {
       "source": "/:path*",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
