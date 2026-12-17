@@ -23,6 +23,17 @@ const API_URL =
   'https://api.adarshsingh.in/api/v1/portfolio/profile?mode=general';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Original proof for the Muse invite post: verified line plus his own
+// Settings screenshot. The image ships as a base64 text asset because the
+// GitHub connector used for pushes only carries UTF-8 files; it is decoded
+// into dist/blog/ at build time and served as a normal static image.
+const MUSE_SLUG = 'muse-invite-code-india-get-1-billion-free-tokens-in-2026';
+const MUSE_VERIFIED_LINE =
+  'Code 77SINR last verified working on 17 December 2026. Two redemptions confirmed that day.';
+const MUSE_IMG_SRC = '/blog/muse-redeem-settings.jpg';
+const MUSE_IMG_ALT =
+  'Muse app Settings screen showing the Redeem referral code option';
 const distDir = join(rootDir, 'dist');
 const templatePath = join(distDir, 'index.html');
 
@@ -186,6 +197,10 @@ function buildPostHtml(template, blog) {
     `<h1>${esc(blog.title)}</h1>`,
     blog.excerpt ? `<p>${esc(blog.excerpt)}</p>` : '',
     `<p>Adarsh Singh${blog.date ? ` · <time datetime="${esc(blog.date)}">${esc(blog.date)}</time>` : ''}</p>`,
+    blog.id === MUSE_SLUG ? `<p>${esc(MUSE_VERIFIED_LINE)}</p>` : '',
+    blog.id === MUSE_SLUG
+      ? `<figure><img src="${MUSE_IMG_SRC}" alt="${esc(MUSE_IMG_ALT)}" loading="lazy" /></figure>`
+      : '',
     markdownToHtml(blog.content),
     '</article>',
     '</main>',
@@ -226,6 +241,43 @@ async function main() {
     count += 1;
   }
   console.log(`[prerender] Wrote ${count} blog pages to dist/blog/`);
+
+  // Decode the Muse proof screenshot into dist/blog/ as a static image.
+  try {
+    const b64 = readFileSync(
+      join(rootDir, 'scripts', 'assets', 'muse-redeem-settings.jpg.b64'),
+      'utf8'
+    );
+    writeFileSync(join(outDir, 'muse-redeem-settings.jpg'), Buffer.from(b64, 'base64'));
+    console.log('[prerender] Wrote muse-redeem-settings.jpg');
+  } catch (err) {
+    console.warn(`[prerender] Proof image skipped (${err.message})`);
+  }
+
+  // Homepage internal links in initial HTML: the SPA shell otherwise gives
+  // crawlers no anchor to any post. React replaces #root on load, so users
+  // see the normal homepage; crawlers get real links to the latest posts.
+  try {
+    const latest = [...blogs]
+      .filter((b) => b && b.id && b.title && /^[a-z0-9][a-z0-9-]*$/i.test(b.id))
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .slice(0, 3);
+    if (latest.length) {
+      const links = latest
+        .map((b) => `<li><a href="/blog/${b.id}">${esc(b.title)}</a></li>`)
+        .join('\n');
+      const home = template.replace(
+        '<div id="root"></div>',
+        `<div id="root"><main><h1>Adarsh Singh</h1><nav><a href="/blog">Blog</a></nav><section><h2>Latest writing</h2><ul>${links}</ul></section></main></div>`
+      );
+      if (home !== template) {
+        writeFileSync(templatePath, home);
+        console.log('[prerender] Homepage latest writing links injected');
+      }
+    }
+  } catch (err) {
+    console.warn(`[prerender] Homepage links skipped (${err.message})`);
+  }
 }
 
 main();

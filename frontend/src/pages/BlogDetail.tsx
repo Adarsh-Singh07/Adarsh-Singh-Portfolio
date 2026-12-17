@@ -383,6 +383,22 @@ export default function BlogDetail({ blogs, currentMode = 'general', isDark, isL
             </div>
           </header>
 
+          {activeBlog.id === 'muse-invite-code-india-get-1-billion-free-tokens-in-2026' && (
+            <div className="mb-12">
+              <p className={`text-sm font-medium mb-6 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                Code 77SINR last verified working on 17 December 2026. Two redemptions confirmed that day.
+              </p>
+              <figure className="max-w-sm">
+                <img
+                  src="/blog/muse-redeem-settings.jpg"
+                  alt="Muse app Settings screen showing the Redeem referral code option"
+                  loading="lazy"
+                  className={`w-full rounded-[24px] border ${isDark ? 'border-white/10' : 'border-slate-200'}`}
+                />
+              </figure>
+            </div>
+          )}
+
           {/* Tags */}
           <TagList tags={activeBlog.tags} isDark={isDark} />
 

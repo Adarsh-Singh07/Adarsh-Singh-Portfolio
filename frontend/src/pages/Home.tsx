@@ -268,6 +268,35 @@ export default function Home({ config, homeCards = [], projects = [], currentMod
         </div>
       </section>
 
+      {/* Latest Writing */}
+      <section className={`py-10 border-t relative ${
+        isDark ? 'bg-[#0A0A0F] border-white/5' : 'bg-[#FDFBF7] border-black/5'
+      }`}>
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <Link
+            to="/blog/muse-invite-code-india-get-1-billion-free-tokens-in-2026"
+            className={`group block p-6 md:p-8 rounded-[24px] border transition-all duration-300 hover:shadow-lg ${
+              isDark
+                ? 'bg-gradient-to-br from-neutral-900 to-neutral-950 border-white/10 hover:border-cyan-400/50 hover:shadow-cyan-500/10'
+                : 'bg-white border-slate-200 hover:border-[#007AFF]/40 hover:shadow-[#007AFF]/10'
+            }`}
+          >
+            <span className={`text-[10px] font-mono uppercase tracking-widest font-bold block mb-1 ${
+              isDark ? 'text-cyan-400' : 'text-[#007AFF]'
+            }`}>Latest Writing</span>
+            <h3 className={`text-lg md:text-xl font-sans font-bold tracking-tight mb-1 ${
+              isDark ? 'text-white' : 'text-neutral-900'
+            }`}>
+              Muse Invite Code India: Get 1 Billion Free Tokens in 2026
+            </h3>
+            <p className={`text-xs md:text-sm font-light flex items-center gap-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <span>Muse is live in India. Read the free guide and get 1 billion free tokens with code 77SINR.</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </p>
+          </Link>
+        </div>
+      </section>
+
       {/* Premium Teaser Navigation Section */}
       <section className={`py-16 md:py-24 border-t relative overflow-hidden transition-colors duration-200 ${
         isDark ? 'bg-[#121212] border-white/5' : 'bg-[#FDFBF7] border-black/5'
