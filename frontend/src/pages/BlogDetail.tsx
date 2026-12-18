@@ -386,7 +386,7 @@ export default function BlogDetail({ blogs, currentMode = 'general', isDark, isL
           {activeBlog.id === 'muse-invite-code-india-get-1-billion-free-tokens-in-2026' && (
             <div className="mb-12">
               <p className={`text-sm font-medium mb-6 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                Code 77SINR last verified working on 17 December 2026. Two redemptions confirmed that day.
+                Update on 18 December 2026: new code TNLXMC. If it is exhausted, DM me and I will share the next one.
               </p>
               <figure className="max-w-sm">
                 <img
