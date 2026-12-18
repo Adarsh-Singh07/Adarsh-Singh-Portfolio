@@ -30,7 +30,7 @@ const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 // into dist/blog/ at build time and served as a normal static image.
 const MUSE_SLUG = 'muse-invite-code-india-get-1-billion-free-tokens-in-2026';
 const MUSE_VERIFIED_LINE =
-  'Code 77SINR last verified working on 17 December 2026. Two redemptions confirmed that day.';
+  'Update on 18 December 2026: new code TNLXMC. If it is exhausted, DM me and I will share the next one.';
 const MUSE_IMG_SRC = '/blog/muse-redeem-settings.jpg';
 const MUSE_IMG_ALT =
   'Muse app Settings screen showing the Redeem referral code option';
