@@ -290,7 +290,7 @@ export default function Home({ config, homeCards = [], projects = [], currentMod
               Muse Invite Code India: Get 1 Billion Free Tokens in 2026
             </h3>
             <p className={`text-xs md:text-sm font-light flex items-center gap-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-              <span>Muse is live in India. Read the free guide and get 1 billion free tokens with code 77SINR.</span>
+              <span>Muse is live in India. Read the free guide and get 1 billion free tokens with code TNLXMC. If it is exhausted, DM me.</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
             </p>
           </Link>
